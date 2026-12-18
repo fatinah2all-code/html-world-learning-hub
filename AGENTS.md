@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Keep all gallery content in `public/gallery-data.json`; derive counts, filters, featured and latest views from it so content updates never require UI changes.
+- Keep the GitHub Pages build static with hash-based internal routes and a repository-aware Vite base; the app has no backend or database by product requirement.

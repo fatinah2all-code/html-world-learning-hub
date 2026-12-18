@@ -9,27 +9,25 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-
+import { ArrowRight, Home } from "lucide-react";
+import { Toaster } from "@/components/ui/sonner";
+import { Header } from "@/components/gallery/Header";
+import { Footer } from "@/components/gallery/Footer";
+import { BackToTop } from "@/components/gallery/BackToTop";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <div className="grid min-h-[70vh] place-items-center px-6 py-20">
+      <div className="max-w-lg text-center">
+        <p className="font-display text-8xl font-bold text-primary/15" dir="ltr">404</p>
+        <h1 className="mt-2 text-3xl font-extrabold text-foreground">هذه الصفحة خارج عالمنا الرقمي</h1>
+        <p className="mt-4 leading-8 text-muted-foreground">قد يكون الرابط تغيّر أو كُتب بشكل غير صحيح. يمكنك العودة إلى المعرض ومتابعة الاستكشاف.</p>
+        <Link to="/" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 font-bold text-primary-foreground">
+          <Home className="size-4" aria-hidden="true" />
+          العودة إلى الرئيسية
+        </Link>
       </div>
     </div>
   );
@@ -43,30 +41,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+    <div className="grid min-h-[70vh] place-items-center px-6 py-20">
+      <div className="max-w-lg text-center">
+        <h1 className="text-3xl font-extrabold text-foreground">لم تظهر الصفحة كما ينبغي</h1>
+        <p className="mt-4 leading-8 text-muted-foreground">حدث خطأ أثناء عرض المحتوى. أعيدي المحاولة، أو عودي إلى الصفحة الرئيسية.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <button onClick={() => { router.invalidate(); reset(); }} className="min-h-12 rounded-xl bg-primary px-6 font-bold text-primary-foreground">إعادة المحاولة</button>
+          <Link to="/" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-card px-6 font-bold text-primary">
+            <ArrowRight className="size-4" aria-hidden="true" />
+            الصفحة الرئيسية
+          </Link>
         </div>
       </div>
     </div>
@@ -75,27 +59,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "HTML WORLD | عالم المواقع الإلكترونية" },
+      { name: "description", content: "معرض رقمي لمشاريع طالبات المرحلة الثانوية، من الفكرة إلى الإبداع الرقمي." },
+      { name: "author", content: "HTML WORLD" },
+      { property: "og:title", content: "HTML WORLD | عالم المواقع الإلكترونية" },
+      { property: "og:description", content: "اكتشفي مواقع وألعاب وتجارب رقمية من إبداع الطالبات." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -106,10 +86,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
+    <html lang="ar" dir="rtl">
+      <head><HeadContent /></head>
       <body>
         {children}
         <Scripts />
@@ -120,11 +98,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <Header />
+      <main id="main-content"><Outlet /></main>
+      <Footer />
+      <BackToTop />
+      <Toaster position="top-center" dir="rtl" richColors />
     </QueryClientProvider>
   );
 }
