@@ -245,7 +245,7 @@
       "url": "https://sites.google.com/u/0/d/1blF2mDBsHY-YC4zySrm2disRnrRlKqc0/preview",
       "padletUrl": "",
       "featured": false,
-      "visible": true,
+      "visible":false ,
       "date": "2026-12-18"
     },
     {
@@ -263,7 +263,7 @@
       "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC",
       "padletUrl": "",
       "featured": false,
-      "visible": true,
+      "visible": false,
       "date": "2026-12-18"
     },
     {
@@ -281,7 +281,7 @@
       "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC",
       "padletUrl": "",
       "featured": false,
-      "visible": true,
+      "visible": false,
       "date": "2026-12-18"
     },
     {
